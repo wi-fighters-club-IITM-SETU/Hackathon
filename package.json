@@ -1,0 +1,12 @@
+{
+  "name": "startsethu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StartSethu — Startup & MSME Business Trust Bridge on Sethu Protocol",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

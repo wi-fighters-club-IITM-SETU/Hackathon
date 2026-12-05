@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: startsethu
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: HOST
+        value: 0.0.0.0
+      - key: SETHU_API_URL
+        value: https://api.13-126-76-180.sslip.io
+      - key: SETHU_API_KEY
+        sync: false
+      - key: SETHU_TIMEOUT_MS
+        value: "12000"
+      - key: DID_UDYAM
+        value: did:sethu:6af2dd15d9d9943cd1c2a71716317c75
+      - key: DID_GST
+        value: did:sethu:d8314c3d1e4ec04c2dc06b3f65e2469f
+      - key: DID_DPIIT
+        value: did:sethu:7449d52e40aee99e74f2bc23d315c3f4
+      - key: DID_GREENLEAF
+        value: did:sethu:38d71c64d4fab6090452b75121635f12
+      - key: DID_PHANTOM
+        value: did:sethu:c0b1637a46e67e9580b28f0cb5b75ab7
+      - key: DID_SBI
+        value: did:sethu:bbbe6d9d6f27a0e3bdcb05e07ae35f5f
+      - key: SCHEMA_UDYAM
+        value: startsethu-udyam-v2
+      - key: SCHEMA_GST
+        value: startsethu-gst-v1
+      - key: SCHEMA_DPIIT
+        value: startsethu-dpiit-v1
+      - key: SCORE_GST
+        value: "50"
+      - key: SCORE_UDYAM
+        value: "30"
+      - key: SCORE_DPIIT
+        value: "20"
+      - key: NONCE_TTL_SECONDS
+        value: "300"
+      - key: VERIFIER_AUDIENCE_SBI
+        value: sbi-loan-desk
